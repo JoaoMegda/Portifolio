@@ -1,0 +1,251 @@
+:root {
+    --primary: #004d99; /* Classic formal blue */
+    --secondary: #003366; /* Darker navy */
+    --accent: #e6f0fa; /* Very light blue for subtle accents */
+    --text-main: #333333;
+    --text-muted: #666666;
+    --bg-main: #ffffff; /* White background */
+    --bg-alt: #f8fbfd; /* Slight blue tint for alternating sections */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Header */
+.hero {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+    color: white;
+    padding: 5rem 0;
+    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.15);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.hero h2 {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--accent);
+}
+
+/* Sections */
+.section {
+    padding: 4rem 0;
+}
+
+.bg-alt {
+    background-color: var(--bg-alt);
+    border-top: 1px solid #edf2f7;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--secondary);
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary);
+    border-radius: 2px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+    border: 1px solid #edf2f7;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+.card h4 {
+    font-size: 1.2rem;
+    color: var(--secondary);
+    margin-bottom: 0.75rem;
+}
+
+/* Projects */
+.project-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card h4 {
+    margin-bottom: 0.5rem;
+}
+
+.project-card p {
+    flex-grow: 1;
+    margin-bottom: 1.5rem;
+}
+
+.project-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.project-card:hover .project-link {
+    color: var(--secondary);
+    transform: translateX(4px);
+}
+
+/* Timeline */
+.timeline-item {
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--primary);
+}
+
+.institution {
+    font-weight: 600;
+    color: var(--text-main) !important;
+}
+
+.period {
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+/* Layout Grids */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Skills */
+.skills-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
+}
+
+.skill-card {
+    background: white;
+    padding: 1.25rem;
+    border-radius: 6px;
+    border: 1px solid #edf2f7;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: var(--secondary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.skill-card::before {
+    content: '\2713'; /* Unicode checkmark */
+    color: var(--primary);
+    font-weight: bold;
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+}
+
+/* Helpers */
+.flex-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-row strong {
+    color: var(--secondary);
+}
+
+/* Social Buttons */
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.btn-social {
+    display: inline-flex;
+    align-items: center;
+    background-color: #185ca5;
+    color: white;
+    text-decoration: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-social i {
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.btn-social:hover {
+    background-color: #0f4075;
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Footer */
+footer {
+    background-color: var(--secondary);
+    color: white;
+    padding: 2rem 0;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+    .section {
+        padding: 3rem 0;
+    }
+    .card {
+        padding: 1.5rem;
+    }
+}
